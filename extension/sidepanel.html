@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MePrompt</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main class="ap-panel">
+      <header class="ap-header">
+        <span class="ap-mark" data-ap-icon="sparkles" data-ap-icon-size="20" aria-hidden="true"></span>
+        <div class="ap-brand-copy"><h1>MePrompt</h1><p>Atelier de prompts</p></div>
+        <kbd>Alt P</kbd>
+      </header>
+
+      <section class="ap-plan-box" aria-labelledby="ap-plan-label">
+        <div class="ap-plan-top"><span class="ap-plan-indicator" aria-hidden="true"></span><strong id="ap-plan-label">MePrompt Gratuit</strong></div>
+        <div class="ap-plan-entry"><input id="ap-license" type="password" maxlength="256" autocomplete="off" placeholder="Clé de licence Pro"><button id="ap-activate" type="button">Activer</button></div>
+        <small id="ap-plan-status" role="status" aria-live="polite">10 optimisations IA sur 24 h · Auto · 1 profil</small>
+      </section>
+
+      <section class="ap-workspace-card" aria-labelledby="ap-compose-title">
+        <div class="ap-section-heading"><span class="ap-section-icon" data-ap-icon="wand" aria-hidden="true"></span><div><span class="ap-section-kicker">CRÉATION</span><h2 id="ap-compose-title">Votre demande</h2></div></div>
+        <label class="ap-label" for="ap-draft">Idée ou brouillon</label>
+        <textarea id="ap-draft" class="ap-draft" maxlength="12000" placeholder="Décrivez ce que vous voulez obtenir…"></textarea>
+        <div class="ap-row">
+          <label class="ap-label" for="ap-skill">Domaine</label>
+          <select id="ap-skill" class="ap-select">
+            <option value="auto">Auto</option><option value="graphiste">Graphiste</option><option value="cineaste">Cinéaste</option><option value="developpeur">Développeur</option><option value="marketing">Marketing</option><option value="stratege">Stratège</option>
+          </select>
+        </div>
+        <div class="ap-row">
+          <label class="ap-label" for="ap-mode">Mode</label>
+          <select id="ap-mode" class="ap-select">
+            <option value="turbo">Turbo — résultat immédiat</option>
+            <option value="guided">Guidé — questions utiles</option>
+          </select>
+        </div>
+        <div class="ap-row">
+          <label class="ap-label" for="ap-density">Densité</label>
+          <select id="ap-density" class="ap-select">
+            <option value="actionable">Actionnable</option>
+            <option value="concise">Ultra-concis · Pro</option>
+            <option value="detailed">Détaillé · Pro</option>
+          </select>
+        </div>
+        <label class="ap-toggle"><input id="ap-force-english" type="checkbox"><span><strong>Prompt final en anglais</strong><small>Recommandé pour l’image et la vidéo.</small></span></label>
+        <label class="ap-toggle ap-pro-feature"><input id="ap-page-context" type="checkbox" checked><span><strong>Inclure la page capturée</strong><small id="ap-page-context-label">Aucune page capturée.</small></span></label>
+        <label class="ap-toggle ap-pro-feature"><input id="ap-web-search" type="checkbox"><span><strong>Enrichir avec une recherche web</strong><small>Ouvre Google et ajoute jusqu’à trois sources vérifiables.</small></span></label>
+        <label class="ap-toggle ap-offline-toggle"><input id="ap-offline" type="checkbox"><span><strong>Mode hors-ligne / éco</strong><small>Construire une structure sans appel au backend.</small></span></label>
+        <details class="ap-advanced" open>
+          <summary><span class="ap-summary-icon" data-ap-icon="settings" aria-hidden="true"></span> Réglages de la demande</summary>
+          <div class="ap-options">
+            <label class="ap-toggle"><input id="ap-anti" type="checkbox" checked><span>Anti-Hallucination</span></label>
+            <label class="ap-toggle"><input id="ap-critic" type="checkbox"><span>Avocat du Diable</span></label>
+            <label class="ap-toggle"><input id="ap-variants" type="checkbox"><span>3 variantes stratégiques</span></label>
+          </div>
+        </details>
+        <button id="ap-generate" class="ap-primary" type="button"><span data-ap-icon="sparkles" aria-hidden="true"></span> Optimiser le prompt</button>
+        <p id="ap-status" class="ap-status" role="status" aria-live="polite"></p>
+        <div id="ap-guided-questions" class="ap-guided-questions" hidden></div>
+      </section>
+
+      <details class="ap-workspace-card ap-extra-card ap-pro-feature" id="ap-profil-card">
+        <summary><span data-ap-icon="user" aria-hidden="true"></span> Profils métiers</summary>
+        <div class="ap-extra-body">
+          <div class="ap-row">
+            <label class="ap-label" for="ap-profile-select">Profil actif</label>
+            <select id="ap-profile-select" class="ap-select"><option value="">Aucun profil</option></select>
+          </div>
+          <label class="ap-label" for="ap-profile-name">Nom</label>
+          <input id="ap-profile-name" class="ap-field" maxlength="80" placeholder="Ex. Conseiller clientèle">
+          <label class="ap-label" for="ap-profile-role">Rôle habituel</label>
+          <textarea id="ap-profile-role" class="ap-field" rows="3" maxlength="700"></textarea>
+          <label class="ap-label" for="ap-profile-tone">Ton souhaité</label>
+          <textarea id="ap-profile-tone" class="ap-field" rows="2" maxlength="700"></textarea>
+          <label class="ap-label" for="ap-profile-constraints">Contraintes habituelles</label>
+          <textarea id="ap-profile-constraints" class="ap-field" rows="3" maxlength="700"></textarea>
+          <div class="ap-actions">
+            <button id="ap-profile-save" class="ap-secondary" type="button">Enregistrer</button>
+            <button id="ap-profile-remove" class="ap-secondary" type="button">Supprimer</button>
+          </div>
+          <p id="ap-profile-status" class="ap-status"></p>
+        </div>
+      </details>
+
+      <details class="ap-workspace-card ap-extra-card ap-pro-feature" id="ap-context-card">
+        <summary><span data-ap-icon="file" aria-hidden="true"></span> Contexte de travail</summary>
+        <div class="ap-extra-body">
+          <p id="ap-context-summary" class="ap-status">Aucune page capturée.</p>
+          <div class="ap-actions">
+            <button id="ap-capture-page" class="ap-secondary" type="button">Capturer cette page</button>
+            <button id="ap-clear-context" class="ap-secondary" type="button">Effacer</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="ap-workspace-card ap-extra-card ap-pro-feature" id="ap-privacy-card">
+        <summary><span data-ap-icon="shield" aria-hidden="true"></span> Confidentialité et style</summary>
+        <div class="ap-extra-body">
+          <label class="ap-toggle"><input id="ap-privacy-enabled" type="checkbox" checked><span>Masquer les données privées avant l’envoi</span></label>
+          <label class="ap-label" for="ap-sensitive-terms">Termes privés, un par ligne</label>
+          <textarea id="ap-sensitive-terms" class="ap-field" rows="3"></textarea>
+          <button id="ap-save-privacy" class="ap-secondary" type="button">Enregistrer la confidentialité</button>
+          <p id="ap-privacy-status" class="ap-status"></p>
+
+          <label class="ap-label" for="ap-style-sample-1">Texte représentatif 1</label>
+          <textarea id="ap-style-sample-1" class="ap-field" rows="3" maxlength="8000"></textarea>
+          <label class="ap-label" for="ap-style-sample-2">Texte représentatif 2</label>
+          <textarea id="ap-style-sample-2" class="ap-field" rows="3" maxlength="8000"></textarea>
+          <label class="ap-label" for="ap-style-sample-3">Texte 3 facultatif</label>
+          <textarea id="ap-style-sample-3" class="ap-field" rows="3" maxlength="8000"></textarea>
+          <button id="ap-save-style" class="ap-secondary" type="button">Analyser mon style</button>
+          <p id="ap-style-status" class="ap-status"></p>
+        </div>
+      </details>
+
+      <details class="ap-workspace-card ap-extra-card ap-pro-feature" id="ap-tools-card">
+        <summary><span data-ap-icon="folder" aria-hidden="true"></span> Fusionner des fichiers</summary>
+        <div class="ap-extra-body">
+          <input id="ap-merge-files" type="file" multiple accept=".txt,.md,.csv,.json,.xml,.html,.htm,.css,.js,.jsx,.ts,.tsx,.py,.java,.go,.rs,.c,.cpp,.h,.cs,.php,.sql,.sh,.yaml,.yml,.toml,.ini,.log">
+          <button id="ap-merge-button" class="ap-primary" type="button">Préparer les fichiers</button>
+          <label id="ap-chunk-row" class="ap-label" for="ap-merge-chunk" hidden>Bloc XML</label>
+          <select id="ap-merge-chunk" class="ap-select" hidden></select>
+          <textarea id="ap-merge-result" class="ap-output" rows="8" hidden></textarea>
+          <div id="ap-merge-actions" class="ap-actions" hidden>
+            <button id="ap-copy-chunk" class="ap-secondary" type="button">Copier</button>
+            <button id="ap-insert-chunk" class="ap-secondary" type="button">Insérer dans l’onglet</button>
+          </div>
+          <p id="ap-merge-status" class="ap-status"></p>
+        </div>
+      </details>
+
+      <section class="ap-workspace-card ap-result-card" aria-labelledby="ap-output-heading">
+        <div class="ap-section-heading"><span class="ap-section-icon" data-ap-icon="file" aria-hidden="true"></span><div><span class="ap-section-kicker">RÉSULTAT</span><h2 id="ap-output-heading">Prompt prêt à l’emploi</h2></div></div>
+        <textarea id="ap-output" class="ap-output" maxlength="30000" placeholder="Le prompt optimisé apparaîtra ici…"></textarea>
+        <div class="ap-actions">
+          <button id="ap-copy" class="ap-secondary" type="button"><span data-ap-icon="copy" aria-hidden="true"></span> Copier</button>
+          <button id="ap-insert" class="ap-secondary" type="button"><span data-ap-icon="send" aria-hidden="true"></span> Insérer dans l’onglet</button>
+        </div>
+      </section>
+
+      <section class="ap-workspace-card ap-library" aria-labelledby="ap-library-heading">
+        <div class="ap-library-heading"><span class="ap-section-icon" data-ap-icon="folder" aria-hidden="true"></span><div><span class="ap-section-kicker">BIBLIOTHÈQUE</span><h2 id="ap-library-heading">Coffre-fort</h2><p>Vos prompts enregistrés sur cet appareil.</p></div></div>
+        <div class="ap-actions"><button id="ap-export" class="ap-secondary" type="button"><span data-ap-icon="download" aria-hidden="true"></span> Exporter JSON</button><button id="ap-import-button" class="ap-secondary" type="button"><span data-ap-icon="upload" aria-hidden="true"></span> Importer JSON</button></div>
+        <input id="ap-import" type="file" accept="application/json,.json" hidden>
+        <label class="ap-sr-only" for="ap-filter">Filtrer les prompts par domaine</label>
+        <select id="ap-filter" class="ap-select"><option value="all">Tous les domaines</option><option value="graphiste">Graphiste</option><option value="cineaste">Cinéaste</option><option value="developpeur">Développeur</option><option value="marketing">Business & Marketing</option><option value="stratege">Stratège</option><option value="auto">Universel</option></select>
+        <div id="ap-library-list" class="ap-library-list"></div>
+      </section>
+      <footer class="ap-footer-note">Vos prompts sont stockés localement dans l’extension.</footer>
+    </main>
+    <script src="icons.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

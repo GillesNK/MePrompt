@@ -1,0 +1,182 @@
+{
+  "manifest_version": 3,
+  "name": "MePrompt",
+  "short_name": "MePrompt",
+  "version": "1.12.2",
+  "description": "Optimisez vos prompts, réutilisez-les et continuez même sans connexion au backend.",
+  "minimum_chrome_version": "121",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "sidePanel",
+    "unlimitedStorage"
+  ],
+  "action": {
+    "default_title": "MePrompt",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "sidebar_action": {
+    "default_title": "MePrompt",
+    "default_panel": "sidepanel.html",
+    "open_at_install": false
+  },
+  "host_permissions": [
+    "https://*.adot.ai/*",
+    "https://*.candy.ai/*",
+    "https://*.canva.com/*",
+    "https://*.capcut.com/*",
+    "https://*.character.ai/*",
+    "https://chatgpt.com/*",
+    "https://*.civitai.com/*",
+    "https://claude.ai/*",
+    "https://*.crushon.ai/*",
+    "https://*.cursor.com/*",
+    "https://*.cutout.pro/*",
+    "https://*.deepseek.com/*",
+    "https://*.doubao.com/*",
+    "https://*.elevenlabs.io/*",
+    "https://*.freepik.com/*",
+    "https://*.gamma.app/*",
+    "https://gemini.google.com/*",
+    "https://www.google.com/*",
+    "https://google.com/*",
+    "https://aistudio.google.com/*",
+    "https://labs.google/*",
+    "https://*.genspark.ai/*",
+    "https://*.giga.chat/*",
+    "https://*.grammarly.com/*",
+    "https://*.grok.com/*",
+    "https://*.higgsfield.ai/*",
+    "https://*.huggingface.co/*",
+    "https://*.janitorai.com/*",
+    "https://*.kimi.com/*",
+    "https://*.klingai.com/*",
+    "https://*.lmarena.ai/*",
+    "https://*.lovable.dev/*",
+    "https://*.manus.im/*",
+    "https://*.meta.ai/*",
+    "https://*.midjourney.com/*",
+    "https://notebooklm.google.com/*",
+    "https://*.notion.so/*",
+    "https://*.ourdream.ai/*",
+    "https://*.perplexity.ai/*",
+    "https://*.photoroom.com/*",
+    "https://*.pixelcut.ai/*",
+    "https://*.poe.com/*",
+    "https://*.polybuzz.ai/*",
+    "https://*.quark.cn/*",
+    "https://*.quillbot.com/*",
+    "https://*.qwen.ai/*",
+    "https://*.remove.bg/*",
+    "https://*.seaart.ai/*",
+    "https://*.spicychat.ai/*",
+    "https://*.suno.com/*",
+    "https://*.turboscribe.ai/*",
+    "https://*.veed.io/*",
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "service_worker": "background.js"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "meprompt@example.org",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "128.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.adot.ai/*",
+        "https://*.candy.ai/*",
+        "https://*.canva.com/*",
+        "https://*.capcut.com/*",
+        "https://*.character.ai/*",
+        "https://chatgpt.com/*",
+        "https://*.civitai.com/*",
+        "https://claude.ai/*",
+        "https://*.crushon.ai/*",
+        "https://*.cursor.com/*",
+        "https://*.cutout.pro/*",
+        "https://*.deepseek.com/*",
+        "https://*.doubao.com/*",
+        "https://*.elevenlabs.io/*",
+        "https://*.freepik.com/*",
+        "https://*.gamma.app/*",
+        "https://gemini.google.com/*",
+        "https://www.google.com/ai*",
+        "https://google.com/ai*",
+        "https://www.google.com/search*",
+        "https://google.com/search*",
+        "https://aistudio.google.com/*",
+        "https://labs.google/*",
+        "https://*.genspark.ai/*",
+        "https://*.giga.chat/*",
+        "https://*.grammarly.com/*",
+        "https://*.grok.com/*",
+        "https://*.higgsfield.ai/*",
+        "https://*.huggingface.co/*",
+        "https://*.janitorai.com/*",
+        "https://*.kimi.com/*",
+        "https://*.klingai.com/*",
+        "https://*.lmarena.ai/*",
+        "https://*.lovable.dev/*",
+        "https://*.manus.im/*",
+        "https://*.meta.ai/*",
+        "https://*.midjourney.com/*",
+        "https://notebooklm.google.com/*",
+        "https://*.notion.so/*",
+        "https://*.ourdream.ai/*",
+        "https://*.perplexity.ai/*",
+        "https://*.photoroom.com/*",
+        "https://*.pixelcut.ai/*",
+        "https://*.poe.com/*",
+        "https://*.polybuzz.ai/*",
+        "https://*.quark.cn/*",
+        "https://*.quillbot.com/*",
+        "https://*.qwen.ai/*",
+        "https://*.remove.bg/*",
+        "https://*.seaart.ai/*",
+        "https://*.spicychat.ai/*",
+        "https://*.suno.com/*",
+        "https://*.turboscribe.ai/*",
+        "https://*.veed.io/*"
+      ],
+      "js": [
+        "icons.js",
+        "platforms.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
